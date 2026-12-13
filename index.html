@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I ♥ Analog</title>
+<meta name="description" content="I ♥ Analog is a monthly vinyl listening party with DJ Dub and a home for analog living: the Cratelist, the journal and a short list of good things. Find your joy.">
+<link rel="canonical" href="https://iloveanalog.co/">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I ♥ Analog">
+<meta property="og:title" content="I ♥ Analog">
+<meta property="og:description" content="A vinyl party one Sunday a month. Bring a record. Dance with your friends, fam and neighbours.">
+<meta property="og:url" content="https://iloveanalog.co/">
+<meta property="og:image" content="https://iloveanalog.co/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Website for I Love Analog, a screen-free lifestyle brand built around a monthly vinyl listening and dancing party. Visitors see the party dates, read short journal posts and browse a small shop of recommended analog goods. Bold yellow, black and red poster-grid look with heavy condensed type, like a gig flier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Plan: the party flier, grown into a site. Hard black rules, flat colour blocks on a 12-col grid, one spinning record. */
+:root{
+  color-scheme:light;
+  --yellow:#FFD400; --ink:#111111; --red:#E4261C; --blue:#1746D1; --paper:#FFFBEA; --rule:4px;
+  --display:"Anton","Haettenschweiler","Arial Narrow",Impact,sans-serif;
+  --body:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--yellow);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.block{border:var(--rule) solid var(--ink);padding:20px 22px}
+.eyebrow{font-weight:900;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+section{padding:56px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:14px 0;position:relative;z-index:5}
+.logo{font-family:var(--display);font-size:22px;text-decoration:none;display:flex;align-items:center;gap:6px;text-transform:uppercase}
+.heart{display:inline-block;width:.9em;height:.82em;fill:var(--red);flex:none}
+.nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+.nav ul a{font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border-bottom:3px solid transparent;padding:4px 0}
+.nav ul a:hover{border-color:var(--ink)}
+</style>
+<header class="wrap nav">
+  <a class="logo" href="#top" aria-label="I love Analog, home">I <svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 29 2.6 15.6a8.6 8.6 0 0 1 12.2-12.2L16 4.6l1.2-1.2a8.6 8.6 0 0 1 12.2 12.2z"/></svg> Analog</a>
+  <nav aria-label="Site"><ul>
+    <li><a href="#top">Home</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#parties">Parties</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#grid">The grid</a></li>
+  </ul></nav>
+</header>
+
+<style>
+.poster{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.poster>div{padding:18px 22px;background:var(--paper)}
+.p-title{grid-column:1/-1}
+.p-title h1{font-size:clamp(64px,15.5vw,196px);display:flex;flex-wrap:wrap;align-items:center;gap:0 .12em;letter-spacing:-.01em}
+.p-strip{grid-column:1/-1;background:var(--ink)!important;color:var(--yellow);font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,4.2vw,46px);line-height:1}
+.p-record{grid-column:span 3;background:var(--blue)!important;display:grid;place-items:center;min-height:170px}
+.p-record svg{width:min(150px,80%);animation:spin 3.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.p-next{grid-column:span 6;background:var(--yellow)!important}
+.p-next h2{font-size:clamp(34px,5.4vw,64px);margin:6px 0 8px}
+.p-next p{margin:0;font-weight:700}
+.p-say{grid-column:span 3;background:var(--red)!important;color:var(--paper);display:flex;align-items:flex-end}
+.p-say p{margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:1}
+.p-lede{grid-column:span 8}
+.p-lede p{margin:0;font-size:clamp(19px,2.1vw,24px);line-height:1.35;font-weight:500;max-width:34em}
+.p-cta{grid-column:span 4;background:var(--yellow)!important;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.btn{display:inline-block;font-weight:900;font-size:14px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--yellow);padding:14px 18px;border:var(--rule) solid var(--ink);text-align:center}
+.btn:hover{background:var(--red);color:var(--paper)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--yellow)}
+@media (max-width:760px){.p-record{grid-column:span 4;min-height:130px}.p-next{grid-column:span 8}.p-say,.p-lede,.p-cta{grid-column:1/-1}}
+</style>
+<main id="top" class="wrap">
+  <div class="poster">
+    <div class="p-title"><h1><span>I</span><svg class="heart" viewBox="0 0 32 29" role="img" aria-label="love"><path d="M16 29 2.6 15.6a8.6 8.6 0 0 1 12.2-12.2L16 4.6l1.2-1.2a8.6 8.6 0 0 1 12.2 12.2z"/></svg><span>Analog</span></h1></div>
+    <div class="p-strip">The antidote to screen time</div>
+    <div class="p-record" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#111"/><g fill="none" stroke="#FFFBEA" stroke-width="1.2" opacity=".55"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="33"/><circle cx="50" cy="50" r="26"/></g><path d="M50 10a40 40 0 0 1 28 12" fill="none" stroke="#FFFBEA" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="16" fill="#FFD400"/><circle cx="50" cy="50" r="2.5" fill="#111"/></svg>
+    </div>
+    <div class="p-next">
+      <span class="eyebrow" id="next-label">Next party</span>
+      <h2 id="next-date">Sunday 13 December</h2>
+      <p>4pm · Vinyl listening (and dancing) with DJ Dub<br>BOLD, 126 Dartmouth Park Hill</p>
+    </div>
+    <div class="p-say"><p>Sending Sunday scaries into the sunset</p></div>
+    <div class="p-lede"><p>A vinyl party one Sunday a month. Bring a record. Dance with your friends, fam and neighbours.</p></div>
+    <div class="p-cta"><a class="btn" href="#grid">Get on our grid</a><a class="btn alt" href="#parties">See the dates</a></div>
+  </div>
+
+<style>
+.plan{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:start}
+.plan h2{font-size:clamp(44px,7vw,88px)}
+.plan .big{font-size:clamp(19px,2vw,23px);font-weight:500;margin:16px 0 0;max-width:26em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.steps li{background:var(--paper);padding:18px 22px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:baseline}
+.steps b{font-family:var(--display);font-size:54px;line-height:.9;color:var(--red);font-weight:400}
+.steps h3{font-size:28px;margin-bottom:6px}
+.steps p{margin:0}
+@media (max-width:760px){.plan{grid-template-columns:1fr}}
+</style>
+  <section id="about">
+    <div class="plan">
+      <div>
+        <span class="eyebrow">What this is</span>
+        <h2>Be in the room</h2>
+        <p class="big">I ♥ Analog is an inclusive music listening party for the community. Good music, friends in the room. Join!</p>
+      </div>
+      <ol class="steps" aria-label="The Sunday plan">
+        <li><b>1</b><div><h3>Come to a Sunday</h3><p>One Sunday each month, 4pm. All are welcome, kids included.</p></div></li>
+        <li><b>2</b><div><h3>Bring a record</h3><p>Your favourite record or song. DJ Dub does the rest.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="bring">
+    <div class="reader" style="border:var(--rule) solid var(--ink)">
+      <span class="eyebrow">Party manners</span>
+      <h3>How to bring a record to a party</h3>
+      <p>The flier says bring your favourite record or song. Here is how that works.</p>
+      <p>Pick one. One record, one track on it. Dub has a room to keep moving, so your beloved seven-minute B-side gets its turn when the room is ready for it.</p>
+      <p>Write your name on a sticky note and put it on the sleeve. We don't want albums getting mixed up or lost, and everybody owns Rumours.</p>
+      <p>Hand it over and say which track. You are welcome to join Dub on the stage, intro the track and tell us why it's special!</p>
+      <p>No record? Ask Dub. He's got many, many records! If he doesn't have it this time, I bet he'll have it next time.</p>
+    </div>
+  </section>
+
+<style>
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(44px,7vw,88px)}
+.sec-head p{margin:0;font-weight:700;max-width:28em}
+.dates{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.date{padding:18px 22px;background:var(--paper);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.date:nth-child(3n+2){background:var(--yellow)}
+.date h3{font-size:clamp(30px,4vw,46px)}
+.date .yr{font-weight:900;font-size:14px;letter-spacing:.08em}
+.date .tag{align-self:flex-start;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:3px solid var(--ink);padding:3px 8px}
+.date.past{background:var(--paper);color:#6b675a}
+.date.past h3{text-decoration:line-through;text-decoration-thickness:4px}
+.date.past .tag{border-color:#6b675a}
+.date.next{background:var(--red);color:var(--paper)}
+.date.next .tag{border-color:var(--paper);background:var(--paper);color:var(--red)}
+.date.where{background:var(--blue);color:var(--paper)}
+.date.where h3{font-size:clamp(24px,3vw,34px)}
+@media (max-width:760px){.dates{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.dates{grid-template-columns:1fr}}
+</style>
+  <section id="story">
+<style>
+.story{display:grid;grid-template-columns:5fr 7fr;gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.story .s-l{background:var(--blue);color:var(--paper);padding:26px clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.story .s-l h2{font-size:clamp(48px,7.4vw,96px)}
+.story .s-l p{margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.4vw,28px);line-height:1.05;color:var(--yellow)}
+.story .s-r{background:var(--paper);padding:28px clamp(20px,4vw,48px) 32px}
+.story .s-r p{max-width:34em;margin:0 0 14px;font-size:18px}
+.story .s-r p.lead{font-size:22px;font-weight:500}
+.story .s-r p.pull{font-family:var(--display);text-transform:uppercase;font-size:clamp(28px,3.6vw,42px);line-height:1;color:var(--red);margin:22px 0}
+.story .s-r p.sig{font-weight:900;margin:20px 0 0}
+@media (max-width:760px){.story{grid-template-columns:1fr}}
+</style>
+    <div class="story">
+      <div class="s-img" style="grid-column:1/-1;background:var(--ink)"><img src="img/wendy.jpg" alt="Wendy, a navy blue 1987 Jeep Grand Wagoneer with wood panels, seen from behind with two black dogs looking out of the open back window" width="1400" height="960" style="display:block;width:100%;height:auto"></div>
+      <div class="s-l">
+        <div><span class="eyebrow">Founder's note</span><h2>It started with a car</h2></div>
+        <p>1987 Jeep Grand Wagoneer. Navy blue. Wood panels. Answers to Wendy.</p>
+      </div>
+      <div class="s-r">
+        <p class="lead">I have a navy blue, wood-paneled 1987 Jeep Grand Wagoneer. Her name is Wendy. She lives at our lake house in rural New Jersey. (I know how that sounds. Both were labors of love and patience. More on that later.)</p>
+        <p>Whenever we take Wendy out, me, the family, a pile of friends, we have fun. Every ride. There's a singalong to the radio or a CD, usually yacht rock or the Muppets. People wave. We wave back. She is a real beaute.</p>
+        <p>I kept asking myself what it is about this big Jeepy-tank that makes any ride a good one. Then it dawned on me.</p>
+        <p class="pull">There is not a single screen in this car.</p>
+        <p>In the 80s her electric windows and power seats were the big wow. Today she is a room on wheels where we sit together and look out. The windows are massive. It's a fishbowl. We welcome the world into our eyeballs as we pass, and her fans welcome us right back.</p>
+        <p>It feels happy. It feels great. I wanted more of that in my life.</p>
+        <p>Screens are here to stay. But bringing our family and friends along on an analog ride might be what we all need to find our balance.</p>
+        <p>So welcome to I ♥ Analog. It's here to bring you back to yourself: to spot the moments of joy, find your way back to them, and share them. It can be small, like a funny little game, a gift, or a gift to yourself. It can be big, like a vintage car or a vinyl night. Come on in. This is a place for all of us who want to get closer to creativity and joy.</p>
+        <p class="sig">Kara x</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="record">
+<style>
+.rotw{display:grid;grid-template-columns:4fr 8fr;gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.rotw .r-img{background:var(--yellow);display:grid;place-items:center;padding:22px}
+.rotw .r-img img{width:min(280px,100%);height:auto;display:block}
+.rotw .r-txt{background:var(--ink);color:var(--paper);padding:26px clamp(20px,4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rotw h2{font-size:clamp(40px,6.4vw,80px);color:var(--yellow)}
+.rotw .r-pick{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,3vw,34px);line-height:1.05;margin:0}
+.rotw p{margin:0;font-size:18px;max-width:30em}
+@media (max-width:760px){.rotw{grid-template-columns:1fr}}
+</style>
+    <div class="rotw">
+      <div class="r-img"><img src="img/logo.png" alt="I love Analog logo: a vinyl record with a heart at its centre" width="720" height="693"></div>
+      <div class="r-txt">
+        <span class="eyebrow">Every week</span>
+        <h2>DJ Dub's record of the week</h2>
+        <p class="r-pick">First pick drops after Sunday's party</p>
+        <p>One record a week, one reason to play it. Chosen by a person with a crate. No algorithm was consulted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cratelist">
+<style>
+.juke-stage{perspective:1400px}
+.jpage{border:var(--rule) solid var(--ink);background:var(--paper);transform-origin:left center;transition:transform .3s ease-in}
+.jpage[hidden]{display:none}
+.jpage.out{transform:rotateY(-88deg)}
+.jpage header{background:var(--ink);color:var(--paper);padding:18px 22px}
+.jpage.b header{background:var(--blue)}
+.jpage header h3{font-size:clamp(30px,4.6vw,52px);color:var(--yellow)}
+.jpage header p{margin:6px 0 0;font-weight:700}
+.jpage ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+.jpage li{display:grid;grid-template-columns:52px 1fr auto;gap:0 12px;align-items:center;padding:12px 22px;border-top:var(--rule) solid var(--ink)}
+.jpage li:nth-child(-n+5){border-right:var(--rule) solid var(--ink)}
+.jpage li b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;color:var(--red)}
+.jpage li strong{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.05}
+.jpage li span{font-weight:700;font-size:15px}
+.jpage li a{font-weight:900;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration-thickness:3px;text-underline-offset:4px;white-space:nowrap}
+.jpage li.mt strong{opacity:.35}
+.juke-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.juke-nav button{font:inherit;font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--yellow);border:var(--rule) solid var(--ink);padding:12px 16px;cursor:pointer}
+.juke-nav button:hover{background:var(--red);color:var(--paper)}
+.juke-nav span{font-weight:900;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:760px){.jpage ol{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}.jpage li:nth-child(-n+5){border-right:0}.jpage li{padding:10px 14px;grid-template-columns:44px 1fr auto}}
+@media (prefers-reduced-motion:reduce){.jpage{transition:none}}
+</style>
+    <div class="sec-head">
+      <h2>Cratelist</h2>
+      <p>Our jukebox of inspo. Ten albums you'd carry out of a burning house, one crate per person. Flip through.</p>
+    </div>
+    <div class="juke-stage" id="juke">
+      <div class="jpage">
+        <header><h3>Kara's Crate</h3><p>Founder. Drives Wendy.</p></header>
+        <ol>
+          <li><b>A1</b><div><strong>Love</strong><span>The Cult</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=The+Cult+Love" data-us="https://www.roughtrade.com/en-us/search?q=The+Cult+Love" rel="noopener">Rough Trade</a></li>
+          <li><b>A2</b><div><strong>Disintegration</strong><span>The Cure</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=The+Cure+Disintegration" data-us="https://www.roughtrade.com/en-us/search?q=The+Cure+Disintegration" rel="noopener">Rough Trade</a></li>
+          <li><b>A3</b><div><strong>Power, Corruption &amp; Lies</strong><span>New Order</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=New+Order+Power+Corruption+%26+Lies" data-us="https://www.roughtrade.com/en-us/search?q=New+Order+Power+Corruption+%26+Lies" rel="noopener">Rough Trade</a></li>
+          <li><b>A4</b><div><strong>Exile in Guyville</strong><span>Liz Phair</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=Liz+Phair+Exile+in+Guyville" data-us="https://www.roughtrade.com/en-us/search?q=Liz+Phair+Exile+in+Guyville" rel="noopener">Rough Trade</a></li>
+          <li><b>A5</b><div><strong>Mighty Joe Moon</strong><span>Grant Lee Buffalo</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=Grant+Lee+Buffalo+Mighty+Joe+Moon" data-us="https://www.roughtrade.com/en-us/search?q=Grant+Lee+Buffalo+Mighty+Joe+Moon" rel="noopener">Rough Trade</a></li>
+          <li><b>A6</b><div><strong>All Mod Cons</strong><span>The Jam</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=The+Jam+All+Mod+Cons" data-us="https://www.roughtrade.com/en-us/search?q=The+Jam+All+Mod+Cons" rel="noopener">Rough Trade</a></li>
+          <li><b>A7</b><div><strong>Ocean Rain</strong><span>Echo &amp; the Bunnymen</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=Echo+%26+the+Bunnymen+Ocean+Rain" data-us="https://www.roughtrade.com/en-us/search?q=Echo+%26+the+Bunnymen+Ocean+Rain" rel="noopener">Rough Trade</a></li>
+          <li><b>A8</b><div><strong>Jazzmatazz, Vol. 1</strong><span>Guru</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=Guru+Jazzmatazz+Vol.+1" data-us="https://www.roughtrade.com/en-us/search?q=Guru+Jazzmatazz+Vol.+1" rel="noopener">Rough Trade</a></li>
+          <li><b>A9</b><div><strong>Rumours</strong><span>Fleetwood Mac</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=Fleetwood+Mac+Rumours" data-us="https://www.roughtrade.com/en-us/search?q=Fleetwood+Mac+Rumours" rel="noopener">Rough Trade</a></li>
+          <li><b>A10</b><div><strong>The Seldom Seen Kid</strong><span>Elbow</span></div><a class="sw k" href="https://www.roughtrade.com/en-gb/search?q=Elbow+The+Seldom+Seen+Kid" data-us="https://www.roughtrade.com/en-us/search?q=Elbow+The+Seldom+Seen+Kid" rel="noopener">Rough Trade</a></li>
+        </ol>
+      </div>
+      <div class="jpage b" hidden>
+        <header><h3>DJ Dub's Crate</h3><p>Lands after Sunday's party.</p></header>
+        <ol>
+          <li class="mt"><b>B1</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B2</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B3</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B4</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B5</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B6</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B7</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B8</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B9</b><div><strong>Empty slot</strong></div></li>
+          <li class="mt"><b>B10</b><div><strong>Empty slot</strong></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="juke-nav">
+      <button type="button" id="juke-prev">Flip back</button>
+      <button type="button" id="juke-next">Flip on</button>
+      <span id="juke-count" aria-live="polite"></span>
+    </div>
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('#juke .jpage')),i=0,busy=false;
+  var count=document.getElementById('juke-count');
+  function label(){count.textContent='Page '+(i+1)+' of '+pages.length;}
+  function flip(d){
+    if(busy||pages.length<2)return;busy=true;
+    var cur=pages[i];cur.classList.add('out');
+    setTimeout(function(){
+      cur.hidden=true;cur.classList.remove('out');
+      i=(i+d+pages.length)%pages.length;
+      var nx=pages[i];nx.classList.add('out');nx.hidden=false;
+      void nx.offsetWidth;nx.classList.remove('out');
+      label();busy=false;
+    },300);
+  }
+  document.getElementById('juke-next').addEventListener('click',function(){flip(1);});
+  document.getElementById('juke-prev').addEventListener('click',function(){flip(-1);});
+  var x0=null,st=document.getElementById('juke');
+  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)flip(dx<0?1:-1);},{passive:true});
+  label();
+})();
+</script>
+  </section>
+
+  <section id="parties">
+    <div class="sec-head">
+      <h2>The parties</h2>
+      <p>Vinyl listening (and dancing) party with DJ Dub. One Sunday each month, 4pm.</p>
+    </div>
+    <div class="dates" id="dates">
+      <div class="date past" data-d="2026-11-01"><div><h3>November 1</h3><span class="yr">2026</span></div><span class="tag">Played</span></div>
+      <div class="date next" data-d="2026-12-13"><div><h3>December 13</h3><span class="yr">2026</span></div><span class="tag">Next up</span></div>
+      <div class="date" data-d="2027-01-03"><div><h3>January 3</h3><span class="yr">2027</span></div><span class="tag">4pm</span></div>
+      <div class="date" data-d="2027-02-07"><div><h3>February 7</h3><span class="yr">2027</span></div><span class="tag">4pm</span></div>
+      <div class="date" data-d="2027-03-07"><div><h3>March 7</h3><span class="yr">2027</span></div><span class="tag">4pm</span></div>
+      <div class="date where"><div><span class="eyebrow">Where</span><h3>BOLD<br>126 Dartmouth Park Hill</h3></div><span class="eyebrow">Bring your favourite record or song</span></div>
+    </div>
+  </section>
+
+<style>
+.journal{display:grid;grid-template-columns:4fr 8fr;gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.posts{display:grid;gap:var(--rule);align-content:start;background:var(--ink)}
+.posts button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);padding:16px 20px;display:block;width:100%}
+.posts button:hover{background:var(--yellow)}
+.posts button[aria-selected="true"]{background:var(--ink);color:var(--yellow)}
+.posts button:focus-visible{outline:4px solid var(--blue);outline-offset:-4px}
+.posts .eyebrow{display:block;margin-bottom:6px}
+.posts strong{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:24px;line-height:1}
+.reader{background:var(--paper);padding:28px clamp(20px,4vw,48px) 34px}
+.reader article[hidden]{display:none}
+.reader h3{font-size:clamp(34px,5vw,60px);margin:8px 0 18px}
+.reader p{max-width:34em;margin:0 0 14px;font-size:18px}
+.reader p:first-of-type{font-size:21px;font-weight:500}
+@media (max-width:760px){.journal{grid-template-columns:1fr}}
+</style>
+  <section id="journal">
+    <div class="sec-head">
+      <h2>The journal</h2>
+      <p>Short reads on finding more joy through analog living. Best printed, obviously.</p>
+    </div>
+    <div class="journal">
+      <div class="posts" role="tablist" aria-label="Journal posts">
+        <button role="tab" id="t2" aria-controls="a2" aria-selected="true"><span class="eyebrow">The thinking</span><strong>Why Sunday at 4</strong></button>
+        <button role="tab" id="t3" aria-controls="a3" aria-selected="false"><span class="eyebrow">At home</span><strong>The house with fewer screens: a starter kit</strong></button>
+      </div>
+      <div class="reader">
+        <article id="a2" role="tabpanel" aria-labelledby="t2">
+          <span class="eyebrow">The thinking · December 2026</span>
+          <h3>Why Sunday at 4</h3>
+          <p>Sunday at 4pm is when the weekend starts to leak.</p>
+          <p>The light goes, Monday turns up early, and the phone comes out. So we put the party right there, on purpose.</p>
+          <p>Doors at 4. Kids welcome. Home in time for a bath and a school bag.</p>
+          <p>You go to bed having danced with your neighbours. Monday can do what it likes.</p>
+        </article>
+        <article id="a3" role="tabpanel" aria-labelledby="t3" hidden>
+          <span class="eyebrow">At home · December 2026</span>
+          <h3>The house with fewer screens: a starter kit</h3>
+          <p>Start with one room and one hour. Kitchen, Sunday morning, record on.</p>
+          <p>Phones go in a bowl by the door. The same bowl the keys live in, so nobody can claim they forgot where it is.</p>
+          <p>Put an alarm clock by the bed and let the phone sleep in the hall. Keep a deck of cards on the table and a notebook by the kettle.</p>
+          <p>We keep our phones in one of those <a class="sw k" href="https://www.amazon.co.uk/s?k=timed+phone+lock+box&amp;tag=iloveanalog-21" data-us="https://www.amazon.com/s?k=timed+phone+lock+box" rel="sponsored noopener">little lock box thingies</a>. Lid shut, evening open.</p>
+          <p>I love to keep paper and colored pencils out on a table. People just pick them up. It's like those restaurants with crayons and paper spread across the table.</p>
+          <p>That is the whole kit. Everything in the shop earned its place in a house like this.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<style>
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.pick{background:var(--paper);padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.pick .no{font-family:var(--display);font-size:40px;line-height:.9;color:var(--red)}
+.pick h3{font-size:25px}
+.pick p{margin:0;font-size:15.5px;flex:1}
+.pick a,.pick .find{font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.pick a{text-decoration-thickness:3px;text-underline-offset:4px}
+.pick a:hover{color:var(--red)}
+.pick:nth-child(4n+1) .no{color:var(--blue)}
+.pick:nth-child(6){background:var(--yellow)}
+.pick:nth-child(3),.pick:nth-child(9),.pick:nth-child(12),.pick:nth-child(14),.pick:nth-child(17),.pick:nth-child(19){background:var(--yellow)}
+@media (max-width:900px){.shop{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.shop{grid-template-columns:1fr}}
+</style>
+  <section id="shop-door">
+<style>
+.door{border:var(--rule) solid var(--ink);background:var(--yellow);padding:26px clamp(20px,4vw,44px);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.door h2{font-size:clamp(44px,7vw,88px)}
+.door p{margin:10px 0 0;font-weight:700;font-size:18px;max-width:30em}
+</style>
+    <div class="door">
+      <div><span class="eyebrow">The shop</span><h2>Take analog home</h2><p>A turntable, a notebook, a tin of paints. The Christmas edit, DJ Dub's curation station and our short lists of good things.</p></div>
+      <a class="btn" href="#shop">Step into the shop</a>
+    </div>
+  </section>
+
+  <section id="shop">
+    <div class="sec-head">
+      <h2>Picked, not stocked</h2>
+      <p>We are the curation station. A few short lists of things we would put in your house, your bag and your weekend. We hold no warehouse, so each one links to somewhere you can get it.</p>
+    </div>
+    <div class="note"><span class="eyebrow">A note before you shop</span><p><strong>Yes, we know.</strong> A screen-free brand recommending things you buy on a screen. The irony is noted and filed under &ldquo;working on it&rdquo;.</p><p>We are figuring out a better way to back the makers and small shops we point at, and we will shout when we have it. For now this page is about the things themselves: objects that bring you back into the world, back to each other and back to your creative self. Buy them wherever you like. Your high street counts double.</p></div>
+    <style>
+.region{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px}
+.region button{all:unset;box-sizing:border-box;cursor:pointer;font-weight:900;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:var(--rule) solid var(--ink);padding:8px 16px;background:var(--paper)}
+.region button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+.region button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.region small{font-weight:700;font-size:14px}
+.xmas{border:var(--rule) solid var(--ink);background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:var(--rule);margin-bottom:28px}
+.xmas .x-head{grid-column:1/-1;background:var(--red);color:var(--paper);padding:18px 22px}
+.xmas .x-head h3{font-size:clamp(36px,6vw,72px)}
+.xmas .x-head p{margin:6px 0 0;font-weight:700;max-width:34em}
+.xmas .x-col{background:var(--paper);padding:18px 20px}
+.xmas .x-col:nth-child(odd){background:var(--yellow)}
+.xmas .x-col h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:24px;line-height:1;margin:0 0 10px}
+.xmas ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.xmas a{font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+.xmas a:hover{color:var(--red)}
+.lh{background:var(--ink);color:var(--yellow);padding:16px 22px;margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px}
+.lh h3{font-size:clamp(30px,4.6vw,52px)}
+.lh p{margin:0;color:var(--paper);font-weight:700}
+.lh+.shop{border-top:0}
+@media (max-width:900px){.xmas{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.xmas{grid-template-columns:1fr}}
+</style>
+    <div class="region" role="group" aria-label="Where are you shopping from">
+      <span class="eyebrow">Shopping from</span>
+      <button type="button" data-r="uk" aria-pressed="true">UK</button>
+      <button type="button" data-r="us" aria-pressed="false">US</button>
+      <small id="region-note">UK links go to Amazon UK for now.</small>
+    </div>
+    <div class="xmas">
+      <div class="x-head"><span class="eyebrow">December 2026</span><h3>The Christmas edit</h3><p>Twenty presents that need no charger, no login and no software update on Christmas morning.</p></div>
+      <div class="x-col"><h4>For the small ones</h4><ul>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Crayola+64+crayons&amp;tag=iloveanalog-21" data-us="https://www.crayola.com" rel="sponsored noopener">Crayola crayons, box of 64</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Dobble+card+game&amp;tag=iloveanalog-21" rel="sponsored noopener">Dobble</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Brookite+diamond+kite&amp;tag=iloveanalog-21" rel="sponsored noopener">A diamond kite</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Instax+Mini+12+camera&amp;tag=iloveanalog-21" data-us="https://www.instax.com" rel="sponsored noopener">Instax Mini 12 camera</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=DAS+air+dry+clay&amp;tag=iloveanalog-21" rel="sponsored noopener">DAS air-dry clay</a></li>
+      </ul></div>
+      <div class="x-col"><h4>For the teenager</h4><ul>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Polaroid+Now+instant+camera&amp;tag=iloveanalog-21" data-us="https://www.polaroid.com" rel="sponsored noopener">Polaroid Now camera</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Kala+KA-15S+soprano+ukulele&amp;tag=iloveanalog-21" data-us="https://kalabrand.com" rel="sponsored noopener">Kala soprano ukulele</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Posca+paint+markers&amp;tag=iloveanalog-21" data-us="https://www.posca.com" rel="sponsored noopener">Posca paint markers</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Casio+F-91W&amp;tag=iloveanalog-21" data-us="https://www.casio.com" rel="sponsored noopener">Casio F-91W watch</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Stylophone+pocket+synth&amp;tag=iloveanalog-21" rel="sponsored noopener">Stylophone</a></li>
+      </ul></div>
+      <div class="x-col"><h4>For the grown-up who has everything</h4><ul>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Roberts+Revival+radio&amp;tag=iloveanalog-21" data-us="https://www.robertsradio.com" rel="sponsored noopener">Roberts Revival radio</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Lamy+Safari+fountain+pen&amp;tag=iloveanalog-21" data-us="https://www.lamy.com" rel="sponsored noopener">Lamy Safari fountain pen</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Braun+classic+alarm+clock&amp;tag=iloveanalog-21" data-us="https://www.braun-clocks.com" rel="sponsored noopener">Braun alarm clock</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Stanley+Classic+vacuum+flask&amp;tag=iloveanalog-21" data-us="https://www.stanley1913.com" rel="sponsored noopener">Stanley Classic flask</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Hohner+Special+20+harmonica+C&amp;tag=iloveanalog-21" data-us="https://www.hohner.de" rel="sponsored noopener">Hohner harmonica</a></li>
+      </ul></div>
+      <div class="x-col"><h4>For the whole table</h4><ul>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Catan+board+game&amp;tag=iloveanalog-21" data-us="https://www.catan.com" rel="sponsored noopener">Catan</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Bananagrams&amp;tag=iloveanalog-21" data-us="https://www.bananagrams.com" rel="sponsored noopener">Bananagrams</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Bicycle+playing+cards&amp;tag=iloveanalog-21" data-us="https://bicyclecards.com" rel="sponsored noopener">Bicycle playing cards</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Ravensburger+1000+piece+jigsaw&amp;tag=iloveanalog-21" data-us="https://www.ravensburger.com" rel="sponsored noopener">Ravensburger 1000-piece jigsaw</a></li>
+        <li><a class="sw k" href="https://www.amazon.co.uk/s?k=Obut+boules+petanque+set&amp;tag=iloveanalog-21" data-us="https://www.obut.com" rel="sponsored noopener">Obut boules</a></li>
+      </ul></div>
+    </div>
+    <div class="lh"><h3>DJ Dub's curation station</h3><p>Straight from the man behind the decks.</p></div>
+    <div class="note" style="max-width:none;margin-bottom:0;border-top:0"><span class="eyebrow">Coming up</span><p>Dub is packing the crate: the records, the kit and the bits he would hand you across the decks. First picks land after Sunday's party.</p></div>
+    <div class="lh"><h3>The starter twenty</h3><p>Where a house with fewer screens begins.</p></div>
+    <div class="shop">
+      <div class="pick"><span class="no">01</span><span class="eyebrow">Listen</span><h3>Audio-Technica AT-LP60X turntable</h3><p>The first turntable. Automatic arm, so a seven-year-old can play a record and the record survives.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Audio-Technica+AT-LP60X+turntable&amp;tag=iloveanalog-21" data-us="https://www.audio-technica.com" data-usl="Find it at Audio-Technica" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">02</span><span class="eyebrow">Listen</span><h3>One record from your local shop</h3><p>Ask the person behind the counter what they would play at 4pm on a Sunday. Buy that.</p><span class="find">Find it on your high street</span></div>
+      <div class="pick"><span class="no">03</span><span class="eyebrow">Shoot</span><h3>Polaroid Now instant camera</h3><p>Eight photos a pack, so everyone thinks before they press. The fridge door becomes the feed.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Polaroid+Now+instant+camera&amp;tag=iloveanalog-21" data-us="https://www.polaroid.com" data-usl="Find it at Polaroid" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">04</span><span class="eyebrow">Write</span><h3>Leuchtturm1917 A5 notebook</h3><p>Numbered pages and a contents list. Your notes app, with better battery life.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Leuchtturm1917+A5+notebook&amp;tag=iloveanalog-21" data-us="https://www.leuchtturm1917.com" data-usl="Find it at Leuchtturm1917" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">05</span><span class="eyebrow">Write</span><h3>Lamy Safari fountain pen</h3><p>The pen that makes kids want to do handwriting. Comes in a yellow we approve of.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Lamy+Safari+fountain+pen&amp;tag=iloveanalog-21" data-us="https://www.lamy.com" data-usl="Find it at Lamy" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">06</span><span class="eyebrow">Wake</span><h3>Braun classic alarm clock</h3><p>It tells the time and it wakes you up. That is the full feature list, and the phone sleeps in the hall.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Braun+classic+alarm+clock&amp;tag=iloveanalog-21" data-us="https://www.braun-clocks.com" data-usl="Find it at Braun" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">07</span><span class="eyebrow">Play</span><h3>Bicycle playing cards</h3><p>Fifty-two cards, several hundred games, zero updates.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Bicycle+playing+cards&amp;tag=iloveanalog-21" data-us="https://bicyclecards.com" data-usl="Find it at Bicycle" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">08</span><span class="eyebrow">Unplug</span><h3>Light Phone</h3><p>Calls, texts, directions. For the brave, and for the first phone you hand a teenager.</p><a href="https://www.thelightphone.com" rel="noopener">Find it at Light</a></div>
+      <div class="pick"><span class="no">09</span><span class="eyebrow">Make</span><h3>Winsor &amp; Newton Cotman pocket watercolours</h3><p>Twelve colours in a tin the size of a phone. Take this one to the park instead.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Winsor+Newton+Cotman+pocket+watercolours&amp;tag=iloveanalog-21" data-us="https://www.winsornewton.com" data-usl="Find it at Winsor &amp; Newton" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">10</span><span class="eyebrow">Make</span><h3>Posca paint markers</h3><p>They write on paper, wood, glass and the back of a record sleeve. Ask first about the sleeve.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Posca+paint+markers&amp;tag=iloveanalog-21" data-us="https://www.posca.com" data-usl="Find it at Posca" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">11</span><span class="eyebrow">Make</span><h3>Blackwing pencils</h3><p>A very good pencil with a rubber you can replace. Undo, the original version.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Blackwing+pencils&amp;tag=iloveanalog-21" data-us="https://www.blackwing602.com" data-usl="Find it at Blackwing" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">12</span><span class="eyebrow">Make</span><h3>Faber-Castell Polychromos pencils</h3><p>The grown-up colouring pencils. Buy the big tin and hide it from the children for a week.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Faber-Castell+Polychromos+pencils+tin&amp;tag=iloveanalog-21" data-us="https://www.faber-castell.com" data-usl="Find it at Faber-Castell" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">13</span><span class="eyebrow">Listen</span><h3>Roberts Revival radio</h3><p>A radio with a dial. Somebody else picks the songs and you find out what you like.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Roberts+Revival+radio&amp;tag=iloveanalog-21" data-us="https://www.robertsradio.com" data-usl="Find it at Roberts" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">14</span><span class="eyebrow">Shoot</span><h3>Instax Mini 12 camera</h3><p>The party camera. Small prints, big flash, one copy only, so choose who gets it.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Instax+Mini+12+camera&amp;tag=iloveanalog-21" data-us="https://www.instax.com" data-usl="Find it at Instax" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">15</span><span class="eyebrow">Play</span><h3>Ravensburger 1000-piece jigsaw</h3><p>Four people, one table, three evenings. The original group project.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Ravensburger+1000+piece+jigsaw&amp;tag=iloveanalog-21" data-us="https://www.ravensburger.com" data-usl="Find it at Ravensburger" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">16</span><span class="eyebrow">Play</span><h3>Scrabble</h3><p>Still the best argument you can have with your family.</p><span class="find">Find it in any toy shop</span></div>
+      <div class="pick"><span class="no">17</span><span class="eyebrow">Read</span><h3>A library card</h3><p>Free. Comes with a building full of books and a person whose job is to help you find one.</p><span class="find">Find it at your local library</span></div>
+      <div class="pick"><span class="no">18</span><span class="eyebrow">Write</span><h3>Field Notes memo books</h3><p>Fits a back pocket. For shopping lists, song titles and the name of that film.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Field+Notes+memo+books&amp;tag=iloveanalog-21" data-us="https://fieldnotesbrand.com" data-usl="Find it at Field Notes" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">19</span><span class="eyebrow">Wake</span><h3>Casio F-91W watch</h3><p>It tells the time, so your phone can stay in your pocket when you check it.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Casio+F-91W&amp;tag=iloveanalog-21" data-us="https://www.casio.com" data-usl="Find it at Casio" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">20</span><span class="eyebrow">Make</span><h3>Crayola crayons, box of 64</h3><p>The one with the sharpener in the back. For any age. We checked.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Crayola+64+crayons&amp;tag=iloveanalog-21" data-us="https://www.crayola.com" data-usl="Find it at Crayola" rel="sponsored noopener">Find it on Amazon UK</a></div>
+    </div>
+    <div class="lh"><h3>The art table</h3><p>Make something. It is allowed to be bad.</p></div>
+    <div class="shop">
+      <div class="pick"><span class="no">01</span><h3>Sakura Pigma Micron fineliners</h3><p>The pen comic artists use. Suddenly your doodle on the phone bill looks deliberate.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Sakura+Pigma+Micron+fineliner+set&amp;tag=iloveanalog-21" data-us="https://www.sakuraofamerica.com" data-usl="Find it at Sakura" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">02</span><h3>Pentel Pocket Brush Pen</h3><p>A paintbrush with a cap. Thick line, thin line, all in the wrist.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Pentel+Pocket+Brush+Pen&amp;tag=iloveanalog-21" data-us="https://www.pentel.com" data-usl="Find it at Pentel" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">03</span><h3>Moleskine Art sketchbook</h3><p>Thick paper, hard cover, elastic band. Lives in a coat pocket and comes out on trains.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Moleskine+Art+sketchbook&amp;tag=iloveanalog-21" data-us="https://www.moleskine.com" data-usl="Find it at Moleskine" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">04</span><h3>DAS air-dry clay</h3><p>No kiln, no class, no excuse. By Sunday night the house owns nine lopsided bowls.</p><a class="sw" href="https://www.amazon.co.uk/s?k=DAS+air+dry+clay&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">05</span><h3>Essdee lino printing kit</h3><p>Carve it, ink it, press it. Next year's Christmas cards, sorted and slightly wonky.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Essdee+lino+cutting+printing+kit&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">06</span><h3>A pack of origami paper</h3><p>Two hundred squares. Somebody will make a crane. Everybody else will make a boat.</p><a class="sw" href="https://www.amazon.co.uk/s?k=origami+paper+pack&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">07</span><h3>Staedtler Mars Lumograph pencils</h3><p>The blue ones from every art room you ever sat in. A tin runs from hard to very soft.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Staedtler+Mars+Lumograph+pencil+tin&amp;tag=iloveanalog-21" data-us="https://www.staedtler.com" data-usl="Find it at Staedtler" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">08</span><h3>A big roll of brown paper</h3><p>Tape it across the kitchen table and hand out pens. Dinner comes with a mural.</p><a class="sw" href="https://www.amazon.co.uk/s?k=brown+kraft+paper+roll&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+    </div>
+    <div class="lh"><h3>The games cupboard</h3><p>Arguments worth having.</p></div>
+    <div class="shop">
+      <div class="pick"><span class="no">01</span><h3>Dobble</h3><p>Spot the matching picture, shout it first. The five-year-old wins and it is not a kindness.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Dobble+card+game&amp;tag=iloveanalog-21" data-usl="Sold as Spot It! in the US" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">02</span><h3>Catan</h3><p>Trade sheep for brick with people you love. Find out who they really are.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Catan+board+game&amp;tag=iloveanalog-21" data-us="https://www.catan.com" data-usl="Find it at Catan" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">03</span><h3>Ticket to Ride</h3><p>Build train routes across a map. Gentle until someone blocks your line into Nashville.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Ticket+to+Ride+board+game&amp;tag=iloveanalog-21" data-us="https://www.daysofwonder.com" data-usl="Find it at Days of Wonder" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">04</span><h3>Codenames</h3><p>One-word clues, two teams, a table full of people saying &ldquo;why would you say that&rdquo;.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Codenames+game&amp;tag=iloveanalog-21" data-us="https://czechgames.com" data-usl="Find it at Czech Games" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">05</span><h3>Bananagrams</h3><p>Scrabble for people who cannot wait their turn. Comes in a banana.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Bananagrams&amp;tag=iloveanalog-21" data-us="https://www.bananagrams.com" data-usl="Find it at Bananagrams" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">06</span><h3>Uno</h3><p>Fits in a coat pocket. Has ended more holiday sulks than ice cream.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Uno+card+game&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">07</span><h3>Jenga</h3><p>Fifty-four blocks and one loud ending. Best played on a table you do not mind about.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Jenga+classic&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">08</span><h3>A wooden chess set</h3><p>Leave it out, mid-game, on the side table. A move a day counts.</p><a class="sw" href="https://www.amazon.co.uk/s?k=wooden+chess+set&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+    </div>
+    <div class="lh"><h3>Out the door</h3><p>The world has excellent resolution.</p></div>
+    <div class="shop">
+      <div class="pick"><span class="no">01</span><h3>An Ordnance Survey Explorer map</h3><p>Buy the one your house is on. Find the footpath you have driven past for six years.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Ordnance+Survey+Explorer+map&amp;tag=iloveanalog-21" data-usl="In the US: a paper trail map from the park office" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">02</span><h3>Collins Bird Guide</h3><p>The small brown one on the fence has a name. This book knows it.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Collins+Bird+Guide&amp;tag=iloveanalog-21" data-usl="In the US: the Sibley Guide to Birds" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">03</span><h3>A diamond kite</h3><p>Needs a hill, some wind and one adult prepared to run. Parliament Hill has all three.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Brookite+diamond+kite&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">04</span><h3>Discraft Ultra-Star frisbee</h3><p>The proper 175-gram one. Flies straight, which removes your best excuse.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Discraft+Ultra-Star+175g&amp;tag=iloveanalog-21" data-us="https://www.discraft.com" data-usl="Find it at Discraft" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">05</span><h3>Stanley Classic flask</h3><p>Tea on a cold bench tastes better than tea indoors. The green one your grandad had.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Stanley+Classic+vacuum+flask&amp;tag=iloveanalog-21" data-us="https://www.stanley1913.com" data-usl="Find it at Stanley" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">06</span><h3>Obut boules</h3><p>Steel balls, a patch of gravel, a drink in the other hand. France has been right about this for a century.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Obut+boules+petanque+set&amp;tag=iloveanalog-21" data-us="https://www.obut.com" data-usl="Find it at Obut" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">07</span><h3>M&ouml;lkky</h3><p>Finnish skittles. Throw a wooden pin at numbered wooden pins. Ages four to ninety, same handicap.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Tactic+Molkky&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">08</span><h3>Swingball</h3><p>A ball on a string on a pole. Every British garden had one and yours deserves one.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Swingball&amp;tag=iloveanalog-21" data-usl="In the US: a tetherball set" rel="sponsored noopener">Find it on Amazon UK</a></div>
+    </div>
+    <div class="lh"><h3>The listening room</h3><p>Hear it, then have a go yourself.</p></div>
+    <div class="shop">
+      <div class="pick"><span class="no">01</span><h3>Hohner Special 20 harmonica</h3><p>Key of C. Three weeks of honking, then one evening it turns into Dylan.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Hohner+Special+20+harmonica+C&amp;tag=iloveanalog-21" data-us="https://www.hohner.de" data-usl="Find it at Hohner" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">02</span><h3>Kala soprano ukulele</h3><p>Four strings, three chords, and you are playing most of the charts since 1955.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Kala+KA-15S+soprano+ukulele&amp;tag=iloveanalog-21" data-us="https://kalabrand.com" data-usl="Find it at Kala" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">03</span><h3>AudioQuest record brush</h3><p>One sweep before the needle drops. The crackle you keep is the crackle you chose.</p><a class="sw" href="https://www.amazon.co.uk/s?k=AudioQuest+anti-static+record+brush&amp;tag=iloveanalog-21" data-us="https://www.audioquest.com" data-usl="Find it at AudioQuest" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">04</span><h3>Stylophone</h3><p>The 1968 pocket synth you play with a pen. Bowie used one. Your nephew will be worse, and louder.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Stylophone+pocket+synth&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">05</span><h3>Sony MDR-7506 headphones</h3><p>Studio headphones with a curly cable. Plugged in, so they are never flat and never lost.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Sony+MDR-7506&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">06</span><h3>A metal kazoo</h3><p>The cheapest seat in the band. Hand them out at the door and stand back.</p><a class="sw" href="https://www.amazon.co.uk/s?k=metal+kazoo&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">07</span><h3>A pair of egg shakers</h3><p>For the one who says they are not musical. Everyone can shake an egg.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Meinl+egg+shakers&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+      <div class="pick"><span class="no">08</span><h3>A tambourine</h3><p>Give it to the shyest person in the room around the third song. Trust us.</p><a class="sw" href="https://www.amazon.co.uk/s?k=Remo+tambourine&amp;tag=iloveanalog-21" rel="sponsored noopener">Find it on Amazon UK</a></div>
+    </div>
+    <div class="lh"><h3>Do something</h3><p>Presents you cannot wrap. We earn nothing on these and recommend them hardest.</p></div>
+    <div class="shop">
+      <div class="pick"><span class="no">01</span><h3>Two tickets to a small gig</h3><p>A band you have half heard of, in a room where you can see the drummer sweat.</p><span class="find">Find it at your nearest small venue</span></div>
+      <div class="pick"><span class="no">02</span><h3>A pottery class</h3><p>Two hours with your hands in mud and your phone in a locker. You leave with a mug.</p><span class="find">Find it at a studio near you</span></div>
+      <div class="pick"><span class="no">03</span><h3>A National Art Pass</h3><p>Free or cheaper entry to hundreds of museums and galleries. A year of rainy Saturdays, handled.</p><a class="sw" href="https://www.artfund.org" data-usl="In the US: join your nearest museum" rel="noopener">Find it at Art Fund</a></div>
+      <div class="pick"><span class="no">04</span><h3>National Trust membership</h3><p>Castles, coastline and a great deal of cake. The car park alone pays it back by March.</p><a class="sw" href="https://www.nationaltrust.org.uk" data-us="https://www.nps.gov" data-usl="In the US: the America the Beautiful parks pass" rel="noopener">Find it at the National Trust</a></div>
+      <div class="pick"><span class="no">05</span><h3>A dance class</h3><p>Swing, salsa, ceilidh. Pick the one that scares you least and go with someone who laughs.</p><span class="find">Find it in a hall near you</span></div>
+      <div class="pick"><span class="no">06</span><h3>A film at the independent cinema</h3><p>One very big screen, shared with strangers, phones off. The good kind of screen time.</p><span class="find">Find it at your local picture house</span></div>
+      <div class="pick"><span class="no">07</span><h3>A train ticket to the sea</h3><p>Chips, cold feet, a windbreak nobody can put up. Home by dark.</p><span class="find">Find it at the station</span></div>
+      <div class="pick"><span class="no">08</span><h3>Dinner with the phones in the bowl</h3><p>Free. Everyone at the table, one long meal, somebody tells the story again.</p><span class="find">Find it in your kitchen</span></div>
+    </div>
+    <p class="disclose">UK links go to Amazon UK for now and earn us a small commission, which keeps the records spinning. As an Amazon Associate I earn from qualifying purchases. We pick first and ask about commission second.</p>
+<script>
+// Shop: switch links between UK (Amazon UK) and US (makers' own sites).
+(function(){
+  var links=[].slice.call(document.querySelectorAll('a.sw'));
+  links.forEach(function(a){a.dataset.uk=a.getAttribute('href');a.dataset.ukl=a.textContent;});
+  var btns=[].slice.call(document.querySelectorAll('.region button'));
+  var note=document.getElementById('region-note');
+  function set(r){
+    links.forEach(function(a){
+      var keep=a.classList.contains('k');
+      if(r==='us'){
+        if(a.dataset.us){a.setAttribute('href',a.dataset.us);a.setAttribute('rel','noopener');}
+        else{a.removeAttribute('href');}
+        if(!keep){a.textContent=a.dataset.usl||'Find it in a good shop near you';}
+      }else{
+        a.setAttribute('href',a.dataset.uk);
+        a.setAttribute('rel',a.dataset.uk.indexOf('amazon.')>-1?'sponsored noopener':'noopener');
+        if(!keep){a.textContent=a.dataset.ukl;}
+      }
+    });
+    btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===r?'true':'false');});
+    note.textContent=r==='us'?'US links go straight to the makers. We earn nothing on them yet.':'UK links go to Amazon UK for now.';
+    try{localStorage.setItem('ila-region',r);}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.r);});});
+  var r=null;
+  try{r=localStorage.getItem('ila-region');}catch(e){}
+  if(r!=='uk'&&r!=='us'){
+    var tz='';
+    try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    r=/^America\//.test(tz)?'us':'uk';
+  }
+  set(r);
+})();
+</script>
+    <div class="merch"><div><span class="eyebrow">Next on the shelf</span><h3>I &#9829; Analog merch</h3></div><p>Tees, totes and slipmats with the heart on. In the works now.</p></div>
+  </section>
+
+<style>
+.note{border:var(--rule) solid var(--ink);background:var(--paper);padding:20px 24px;margin-bottom:18px;max-width:780px}
+.note p{margin:8px 0 0;font-size:18px;max-width:38em}
+.note strong{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;margin-right:6px}
+.disclose{margin:14px 0 18px;font-size:14px;font-weight:700;max-width:46em}
+.merch{border:var(--rule) solid var(--ink);background:var(--blue);color:var(--paper);padding:22px 24px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:flex-end;justify-content:space-between}
+.merch h3{font-size:clamp(34px,5vw,56px);margin-top:6px}
+.merch p{margin:0;font-weight:700;max-width:24em}
+</style>
+<style>
+.grid-cta{display:grid;grid-template-columns:7fr 5fr;gap:var(--rule);background:var(--ink);border:var(--rule) solid var(--ink)}
+.grid-cta>div{padding:28px clamp(20px,4vw,44px)}
+.g-l{background:var(--ink);color:var(--yellow)}
+.g-l h2{font-size:clamp(48px,8vw,104px)}
+.g-l p{color:var(--paper);font-size:19px;max-width:26em;margin:14px 0 0}
+.g-r{background:var(--red);color:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.g-r .btn{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.g-r .btn:hover{background:var(--yellow)}
+.g-r small{font-weight:700}
+footer{padding:28px 0 44px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-weight:900;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:760px){.grid-cta{grid-template-columns:1fr}}
+</style>
+  <section id="grid">
+    <div class="grid-cta">
+      <div class="g-l">
+        <h2>Get on our grid</h2>
+        <p>One flier a month and a reminder the week of. That is all the email we send. Yes, we see the irony.</p>
+      </div>
+      <div class="g-r">
+        <a class="btn" id="grid-link" href="#grid">Join the list</a>
+        <small>Sign-up link to be connected to the mailing list.</small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>An I ♥ Analog production</span>
+    <span>All are welcome</span>
+    <span>London</span>
+  </footer>
+</main>
+
+<script>
+// Journal: show one post at a time.
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.posts [role=tab]'));
+  tabs.forEach(function(t){
+    t.setAttribute('tabindex','0');
+    function open(){
+      tabs.forEach(function(o){
+        var on=o===t;
+        o.setAttribute('aria-selected',on?'true':'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden=!on;
+      });
+    }
+    t.addEventListener('click',open);
+    t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+})();
+// Parties: mark played dates and the next one from today's date (party day counts as upcoming).
+(function(){
+  var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var found=false;
+  [].forEach.call(document.querySelectorAll('.date[data-d]'),function(el){
+    var p=el.dataset.d.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]), tag=el.querySelector('.tag');
+    el.classList.remove('past','next');
+    if(d<today){el.classList.add('past');tag.textContent='Played';}
+    else if(!found){found=true;el.classList.add('next');tag.textContent='Next up';
+      document.getElementById('next-date').textContent='Sunday '+d.getDate()+' '+months[d.getMonth()];}
+    else{tag.textContent='4pm';}
+  });
+  if(!found){document.getElementById('next-label').textContent='New dates';document.getElementById('next-date').textContent='Coming soon';}
+})();
+</script>
+<style>
+body.v-home #shop{display:none}
+body.v-shop main>.poster,body.v-shop main>section:not(#shop){display:none}
+body.v-shop #shop{padding-top:8px}
+</style>
+<script>
+// The shop is its own view: #shop shows only the shop, anything else shows the front page.
+(function(){
+  function go(){
+    var shop=location.hash==='#shop';
+    var wasShop=document.body.classList.contains('v-shop');
+    document.body.classList.toggle('v-shop',shop);
+    document.body.classList.toggle('v-home',!shop);
+    if(shop){window.scrollTo(0,0);return;}
+    if(wasShop&&location.hash.length>1){
+      var el=null;
+      try{el=document.querySelector(location.hash);}catch(e){}
+      if(el){el.scrollIntoView();}
+    }
+  }
+  window.addEventListener('hashchange',go);
+  go();
+})();
+</script>
+</body>
+</html>
