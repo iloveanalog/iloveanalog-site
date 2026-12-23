@@ -617,6 +617,44 @@ section{padding:56px 0 0}
       <div class="pick"><img class="p-img" loading="lazy" width="900" height="600" src="img/shop/seaside.jpg" alt="Pencil drawing of chips on a pebble beach with a windbreak and a seagull"><span class="no">07</span><h3>A train ticket to the sea</h3><p>Chips, cold feet, a windbreak nobody can put up. Home by dark.</p><span class="find">Find it at the station</span></div>
       <div class="pick"><img class="p-img" loading="lazy" width="900" height="600" src="img/shop/dinner.jpg" alt="Pencil drawing of a dinner table with the phones stacked in a bowl"><span class="no">08</span><h3>Dinner with the phones in the bowl</h3><p>Free. Everyone at the table, one long meal, somebody tells the story again.</p><span class="find">Find it in your kitchen</span></div>
     </div>
+<style>
+#giftlists{display:none}
+body.v-gifts #giftlists{display:block}
+body.v-gifts #shop>*:not(#giftlists):not(.region):not(.disclose){display:none}
+#giftlists .shop{grid-template-columns:repeat(3,1fr)}
+#giftlists .btn{margin-top:28px}
+#giftlists.one .g-set:not(.on){display:none}
+@media (max-width:760px){#giftlists .shop{grid-template-columns:1fr}}
+</style>
+<div id="giftlists"><div class="sec-head"><h2>3 analog gifts a day</h2><p>Three good things from the shop, and one good reason to give them. Find your joy.</p></div></div>
+<script>
+// Gift lists for social posts: #gifts shows all nine, #gifts-<name> shows one. Built from the shop picks, so they never drift.
+(function(){
+  var sets=[
+    ['stocking-stuffers','The stocking stuffers',['Crayola crayons, box of 64','A pack of origami paper','A metal kazoo']],
+    ['unplug','For the one who needs to unplug',['Light Phone','Braun classic alarm clock','Casio F-91W watch']],
+    ['game-night','Game night sorted',['Scrabble','Codenames','Jenga']],
+    ['artist','For the artist in your life',['Faber-Castell Polychromos pencils','Moleskine Art sketchbook','Winsor & Newton Cotman pocket watercolours']],
+    ['christmas-day','Christmas Day picks',['Ravensburger 1000-piece jigsaw','A wooden chess set','Bicycle playing cards']],
+    ['outside','Get outside',['A diamond kite','Stanley Classic flask','An Ordnance Survey Explorer map']],
+    ['noise','Make some noise',['Kala soprano ukulele','Hohner Special 20 harmonica','A tambourine']],
+    ['capture','Capture the moment',['Polaroid Now Generation 3','Instax Mini 12 camera','Polaroid Color film']],
+    ['experience','Give an experience',['Two tickets to a small gig','A pottery class','A train ticket to the sea']]
+  ];
+  var by={};
+  [].forEach.call(document.querySelectorAll('#shop .pick'),function(el){by[el.querySelector('h3').textContent.trim()]=el;});
+  var box=document.getElementById('giftlists');
+  sets.forEach(function(s){
+    var w=document.createElement('div');w.className='g-set';w.dataset.set='gifts-'+s[0];
+    var h=document.createElement('div');h.className='lh';
+    var t=document.createElement('h3');t.textContent=s[1];h.appendChild(t);w.appendChild(h);
+    var g=document.createElement('div');g.className='shop';
+    s[2].forEach(function(n,i){if(!by[n])return;var c=by[n].cloneNode(true);c.querySelector('.no').textContent='0'+(i+1);g.appendChild(c);});
+    w.appendChild(g);box.appendChild(w);
+  });
+  var a=document.createElement('a');a.className='btn';a.href='#shop';a.textContent='See the whole shop';box.appendChild(a);
+})();
+</script>
     <p class="disclose">UK links go to Amazon UK for now and earn us a small commission, which keeps the records spinning. As an Amazon Associate I earn from qualifying purchases. We pick first and ask about commission second.</p>
 <script>
 // Shop: switch links between UK (Amazon UK) and US (US shops and makers' own sites).
@@ -764,7 +802,12 @@ body.v-shop #shop{padding-top:8px}
 (function(){
   function go(){
     var merch=location.hash==='#merch';
-    var shop=location.hash==='#shop'||merch;
+    var gifts=/^#gifts(-|$)/.test(location.hash);
+    var shop=location.hash==='#shop'||merch||gifts;
+    var one=gifts&&document.querySelector('#giftlists .g-set[data-set="'+location.hash.slice(1).replace(/[^a-z-]/g,'')+'"]');
+    document.body.classList.toggle('v-gifts',gifts);
+    document.getElementById('giftlists').classList.toggle('one',!!one);
+    [].forEach.call(document.querySelectorAll('#giftlists .g-set'),function(el){el.classList.toggle('on',el===one);});
     var wasShop=document.body.classList.contains('v-shop');
     document.body.classList.toggle('v-shop',shop);
     document.body.classList.toggle('v-home',!shop);
